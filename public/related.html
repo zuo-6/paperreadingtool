@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf9"><title>相关研究 · Paper Lens</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/related.css">
+  <script type="module" src="/related.js"></script>
+</head>
+<body class="research-page">
+  <header class="app-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Paper Lens<span class="research-breadcrumb">/ 相关研究</span></a><a id="backLink" class="text-button" href="/">返回阅读 →</a></header>
+  <main class="research-main">
+    <div class="research-heading"><div><p class="research-kicker">围绕一篇论文，展开阅读</p><h1>相关研究</h1><p id="seedTitle" class="seed-title">正在读取论文…</p></div><details id="exportMenu" class="action-menu"><summary class="export-trigger">导出 ↓</summary><div class="action-menu-panel"><button id="exportMap" disabled>思维导图 · SVG</button><button id="exportReadingList" disabled>文献清单 · Markdown</button></div></details></div>
+    <form id="searchForm" class="research-search"><label for="researchQuery">检索主题</label><div class="research-search-row"><input id="researchQuery" maxlength="220" minlength="3" placeholder="论文标题或研究主题，例如 multi-view learning" required><button id="collectButton" class="primary-button" type="submit" disabled>联网搜集</button><button id="cancelSearch" class="secondary-button" type="button" hidden>取消</button></div><p class="field-help">先整理本文参考文献，再从 Crossref 扩展相近研究。联网仅发送检索词与 DOI，无需模型 API。</p></form>
+    <div id="researchStatus" class="research-status" role="status">正在整理参考文献…</div>
+    <div id="researchWarning" class="research-warning" role="alert" hidden></div>
+    <section class="map-card" aria-label="相关论文思维导图">
+      <div class="map-toolbar"><div class="relation-filters" role="group" aria-label="文献关系筛选"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="reference" aria-pressed="false">本文引用</button><button data-filter="topic" aria-pressed="false">主题相近</button></div><div class="map-controls"><button id="zoomOut" aria-label="缩小导图">−</button><span id="zoomLabel" aria-live="polite">100%</span><button id="zoomIn" aria-label="放大导图">＋</button><button id="fitMap">适应画布</button></div></div>
+      <div class="map-content"><div id="mapViewport" class="map-viewport" tabindex="0" aria-label="可拖动、缩放的思维导图，按 Tab 选择节点"><div id="mapStage" class="map-stage"></div><div id="mapEmpty" class="map-empty" hidden><span class="empty-map-symbol" aria-hidden="true">⌁</span><h2>从这里展开研究</h2><p id="emptyMessage">未识别到编号参考文献，可以输入主题联网搜集。</p></div></div><aside id="paperDetail" class="paper-detail" aria-labelledby="detailTitle" hidden><button id="closeDetail" class="icon-button" aria-label="关闭论文详情">×</button><div id="detailBody"></div></aside></div>
+      <div class="map-caption"><span><i class="legend-dot reference"></i>本文引用 <i class="legend-dot topic"></i>主题相近</span><span>点击节点查看来源 · 拖动画布浏览</span></div>
+    </section>
+    <section class="research-list-section"><div class="reading-list-heading"><h2>延伸阅读</h2><span id="resultCount"></span></div><p class="list-note">综述与方法的分组依据标题关键词；“主题相近”只表示检索匹配。原文提取的题录可能有排版误差，可打开来源核对。</p><div id="researchList" class="research-list"></div></section>
+  </main>
+</body>
+</html>

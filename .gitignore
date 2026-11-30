@@ -1,0 +1,17 @@
+node_modules/
+.data/
+.env
+*.log
+test-output/
+.npm-cache/
+playwright-report/
+
+.env.*
+!.env.example
+/backups/
+/work/
+/site/
+/site.zip
+/pics/
+/.Paper Lens.qoder.site
+/test-results/

@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Paper Lens · 论文阅读</title>
+  <meta name="description" content="导入论文，理解研究思路，随时提问并记录笔记。">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="Paper Lens 首页"><span class="brand-mark" aria-hidden="true"></span>Paper Lens<span class="brand-subtitle">文献研究室</span></a>
+    <span class="header-motto">在字里行间，发现新的坐标。</span>
+    <button id="settingsButton" class="connection-button">模型设置</button>
+  </header>
+  <div class="workspace">
+    <aside class="left-rail" id="leftRail">
+      <div class="rail-index"><span>私人藏书室</span><span>LIBRARY / 01</span></div>
+      <button class="primary-button new-paper" id="newPaperButton"><span aria-hidden="true">＋</span> 导入论文</button>
+      <div class="rail-heading"><h2>我的论文</h2><span id="paperCount">0</span><button type="button" id="toggleLibrary" class="text-button" aria-expanded="true" aria-controls="library mapContainer">收起论文库</button></div>
+      <nav id="library" aria-label="论文库"></nav>
+      <details id="mapContainer" class="map-container" hidden><summary>章节目录</summary><nav id="readingMap" class="reading-map" aria-label="章节目录"></nav></details>
+      <div class="rail-inscription" aria-hidden="true">学而有问</div>
+      <p class="rail-footer"><span class="local-dot" aria-hidden="true"></span>论文与笔记保存在本机</p>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div id="welcome" class="welcome">
+        <div class="welcome-edition"><span><i></i> 一间安静的数字书斋</span><span>READING, RECONSIDERED</span></div>
+        <div class="welcome-hero">
+          <div class="welcome-copy">
+            <p class="welcome-kicker">PAPER LENS <span>/</span> 深度阅读，始于好奇</p>
+            <h1>把论文读薄，<br>把问题<span class="title-emphasis">读深</span>。</h1>
+            <p class="welcome-intro">从研究问题读到实验结果，回到论文原文核对证据，把有出处的发现留在笔记里。</p>
+            <div class="welcome-actions"><button class="primary-button large-button" id="welcomeDemo">体验示例论文 <span aria-hidden="true">↗</span></button><button class="text-button method-link" id="welcomeImport">导入我的论文</button></div>
+            <p class="welcome-hint">示例无需配置模型 <span>支持拖入 PDF / TXT / Markdown</span></p>
+          </div>
+          <figure class="lens-figure" aria-label="以书页与透镜交叠构成的阅读装置插画">
+            <svg viewBox="0 0 440 450" fill="none" aria-hidden="true">
+              <defs><pattern id="lensGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="currentColor" stroke-opacity=".08" stroke-width=".7"/></pattern></defs>
+              <rect x="22" y="28" width="392" height="364" fill="url(#lensGrid)"/>
+              <g stroke="currentColor" stroke-width=".7"><path d="M22 28h18M22 28v18M414 28h-18M414 28v18M22 392h18M22 392v-18M414 392h-18M414 392v-18"/><path d="M218 12v396M8 210h418" stroke-dasharray="2 7" opacity=".25"/></g>
+              <g class="lens-pages" stroke="currentColor" stroke-width="1"><path d="M67 280l145-77 158 79-144 94z" fill="#e7e4da"/><path d="M67 269l145-77 158 79-144 94z" fill="#eeeae0"/><path d="M67 258l145-77 158 79-144 94z" fill="#f4f1e9"/><path d="M67 247l145-77 158 79-144 94z" fill="#faf8f2"/><path d="M67 236l145-77 158 79-144 94z" fill="#faf8f2"/><path d="M83 235l130-67 139 70-128 83z" opacity=".3"/><path d="M213 168l11 153M110 233l72-37M127 242l65-34M144 251l58-31M255 211l62 31M255 225l45 22" opacity=".35"/></g>
+              <g class="lens-orbit" stroke="currentColor"><ellipse cx="219" cy="179" rx="137" ry="137" stroke-width=".8"/><ellipse cx="219" cy="179" rx="125" ry="125" stroke-width=".5" opacity=".4"/><ellipse cx="219" cy="179" rx="91" ry="137" transform="rotate(42 219 179)" stroke-width=".7" opacity=".55"/><ellipse cx="219" cy="179" rx="48" ry="137" transform="rotate(42 219 179)" stroke-width=".6" opacity=".35"/><ellipse cx="219" cy="179" rx="137" ry="49" transform="rotate(-25 219 179)" stroke-width=".7" opacity=".55"/></g>
+              <circle cx="219" cy="179" r="7" fill="#a34432"/><circle cx="219" cy="179" r="17" stroke="#a34432" stroke-width=".7"/><path d="M230 166l74-72h73" stroke="#a34432" stroke-width=".8"/><circle cx="310" cy="77" r="4" fill="#a34432"/>
+              <g fill="currentColor" font-family="Consolas, monospace" font-size="9" letter-spacing="1"><text x="25" y="18">FIG. 01 — THE READING LENS</text><text x="318" y="88" fill="#a34432">INSIGHT</text><text x="28" y="421">TEXT → STRUCTURE → UNDERSTANDING</text><text x="343" y="381">知 / 识</text></g>
+            </svg>
+            <figcaption><span>一页之间，别有天地。</span><span>THE ART OF UNDERSTANDING</span></figcaption>
+          </figure>
+        </div>
+        <div class="method-heading" id="readingMethod"><span>循序，方能入微。</span><span>THE READING PRACTICE / 03 STEPS</span></div>
+        <ol class="welcome-steps">
+          <li><strong>纳入 · 保留原貌</strong><span>导入原文，保留页码与版式。<br>让每一次理解，都有出处。</span></li>
+          <li><strong>拆解 · 看见结构</strong><span>串起研究问题、方法与实验证据。<br>循着思路，读出文字背后的逻辑。</span></li>
+          <li><strong>追问 · 生长见解</strong><span>划词提问，让不解成为新的起点。<br>把片刻灵感，收进自己的笔记。</span></li>
+        </ol>
+        <div class="welcome-colophon"><span>为专注而留白，为思考而设计。</span><span>PAPER LENS · 文献研究室</span></div>
+      </div>
+      <div id="paperWorkspace" hidden>
+        <div class="paper-toolbar">
+          <div class="view-tabs" role="tablist" aria-label="阅读视图"><button role="tab" data-view="guide" aria-selected="true">解读</button><button role="tab" data-view="source" aria-selected="false">原文</button><button role="tab" data-view="notes" aria-selected="false">笔记</button></div>
+          <div class="toolbar-actions">
+            <a id="relatedLink" class="related-link" href="/related.html" title="打开相关论文与思维导图"><svg class="related-link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 10h4m0-5v10m0-10h4m-4 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="7.5" width="4" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="13" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>相关研究</span><span class="related-link-arrow" aria-hidden="true">↗</span></a>
+            <button id="assistantButton" class="secondary-button">提问</button>
+            <details id="paperActions" class="action-menu"><summary aria-label="更多操作" title="更多操作">···</summary><div class="action-menu-panel"><button id="exportButton">导入与导出</button><button id="deletePaperButton" class="danger">删除论文</button></div></details>
+          </div>
+        </div>
+        <div id="readingProgress" class="reading-progress" hidden aria-label="阅读位置"><div class="reading-progress-info"><span class="progress-label">阅读位置</span><span id="readingLocation"></span></div><div class="reading-progress-end"><button id="resumeReading" class="text-button" hidden>继续上次</button><span id="readingPercent">0%</span></div><progress id="readingMeter" max="100" value="0" aria-label="当前阅读位置"></progress></div>
+        <div id="jobPanel" class="job-panel" hidden><div><span id="jobMessage" role="status">正在阅读原文…</span><button id="cancelJob" class="text-button">取消</button></div><progress id="jobProgress" max="100" value="0"></progress></div>
+        <article id="reader" class="paper-main"></article>
+      </div>
+    </main>
+  </div>
+  <dialog id="assistantDialog" class="assistant-dialog" aria-labelledby="assistantHeading">
+    <aside id="rightRail" class="right-rail" hidden>
+      <div class="dialog-header"><h2 id="assistantHeading">问这篇论文</h2><button type="button" data-close="assistantDialog" class="icon-button" aria-label="关闭提问">×</button></div>
+      <form id="questionForm" class="paper-askbar__form"><label for="questionInput">你想了解什么？</label><textarea id="questionInput" class="paper-askbar__input" rows="3" placeholder="例如：这个方法最关键的假设是什么？" maxlength="4000" required></textarea><button id="questionSubmit" class="primary-button paper-askbar__button" type="submit">发送问题</button><div id="offlineQuestion" hidden><p class="field-help">连接模型后即可发送问题。现在也可以读原文、写笔记。</p><button type="button" class="secondary-button" id="questionSettings">配置模型</button></div></form>
+      <details class="note-composer"><summary>写一条笔记</summary><form id="noteForm" class="note-form"><label for="noteInput">笔记内容</label><textarea id="noteInput" rows="3" placeholder="记下想法或疑问…" maxlength="12000" required></textarea><button class="secondary-button" type="submit">保存笔记</button></form></details>
+      <div id="marginNotes" aria-live="polite"></div>
+      <p class="margin-footnote">回答自动保存在笔记中。AI 解读仅供参考，请结合原文核查。</p>
+    </aside>
+  </dialog>
+  <div id="selectionBar" class="paper-askbar selection-bar" hidden><div class="selection-heading">已选文字 <button id="closeSelection" aria-label="关闭划词工具">×</button></div><div class="selection-actions"><button data-kind="term">解释概念</button><button data-kind="logic">梳理逻辑</button><button data-kind="diagram">画图理解</button></div><input id="selectionQuestion" maxlength="2000" placeholder="补充你的问题（可选）" aria-label="关于所选文字的问题"></div>
+  <dialog id="importDialog" class="wide-dialog" aria-labelledby="importHeading">
+    <form id="importForm">
+      <div class="dialog-header"><h2 id="importHeading">导入论文</h2><button type="button" class="icon-button" data-close="importDialog" aria-label="关闭导入">×</button></div>
+      <div class="import-tabs" role="tablist" aria-label="导入方式"><button type="button" data-import="text" role="tab" aria-selected="true">粘贴文本</button><button type="button" data-import="pdf" role="tab" aria-selected="false">上传 PDF</button><button type="button" data-import="arxiv" role="tab" aria-selected="false">arXiv 链接</button></div>
+      <label for="paperTitle">论文标题 <span class="optional">选填</span></label><input id="paperTitle" placeholder="为这篇论文起个名字" maxlength="240">
+      <div data-import-panel="text"><label for="paperText">论文内容</label><textarea id="paperText" rows="8" placeholder="粘贴摘要或论文正文…" maxlength="600000"></textarea><p class="field-help">如需保留原始页码，请上传 PDF。</p></div>
+      <div data-import-panel="pdf" hidden><label class="file-drop" for="pdfFile"><span class="upload-symbol" aria-hidden="true">↑</span><strong id="pdfFileLabel">选择 PDF 文件</strong><span>最大 24 MB · 支持可复制文字的 PDF</span><input id="pdfFile" type="file" accept="application/pdf,.pdf"></label><p class="field-help">扫描件请先进行 OCR 文字识别。</p></div>
+      <div data-import-panel="arxiv" hidden><label for="arxivUrl">arXiv 地址或编号</label><input id="arxivUrl" placeholder="https://arxiv.org/abs/…"><p class="field-help">其他来源的论文请下载后上传。</p></div>
+      <p id="importError" class="form-error" role="alert"></p><div class="dialog-footer"><span>保存在本机论文库</span><button id="importSubmit" type="submit" class="primary-button">导入论文</button></div>
+    </form>
+  </dialog>
+  <dialog id="settingsDialog" aria-labelledby="settingsHeading"><form id="settingsForm"><div class="dialog-header"><h2 id="settingsHeading">模型设置</h2><button type="button" data-close="settingsDialog" class="icon-button" aria-label="关闭设置">×</button></div><p class="dialog-description">使用支持 JSON 输出的 OpenAI 兼容接口。</p><label for="baseUrl">API 地址</label><input id="baseUrl" type="url" placeholder="https://api.deepseek.com" required><label for="modelName">模型名称</label><input id="modelName" placeholder="例如 deepseek-flash" required maxlength="200"><label for="apiKey">API 密钥</label><input id="apiKey" type="password" autocomplete="off" placeholder="保存到本机"><p class="field-help">配置会在重启后保留。已保存密钥时，留空即可沿用。解读时会将论文内容发送给此服务商。</p><p id="settingsError" class="form-error" role="alert"></p><div class="dialog-footer"><span id="configStatus">尚未配置</span><button type="submit" class="primary-button">保存设置</button></div></form></dialog>
+  <dialog id="sourceDialog" class="source-dialog" aria-labelledby="sourceHeading"><div class="dialog-header"><h2 id="sourceHeading">原文</h2><button class="icon-button" data-close="sourceDialog" aria-label="关闭原文">×</button></div><div id="sourceQuote"></div><div class="source-evidence-actions"><button id="saveEvidence" class="primary-button" hidden>记入笔记</button><button id="openPdfPage" class="secondary-button" hidden>查看 PDF 原版</button><span id="sourceNoteStatus" role="status"></span></div><pre id="sourceText"></pre><div class="source-navigation"><button id="previousPage" class="secondary-button">上一页</button><span id="sourcePosition"></span><button id="nextPage" class="secondary-button">下一页</button></div></dialog>
+  <dialog id="exportDialog" aria-labelledby="exportHeading"><div class="dialog-header"><h2 id="exportHeading">导入与导出</h2><button class="icon-button" data-close="exportDialog" aria-label="关闭导出">×</button></div><div class="export-options"><button id="exportMarkdown" class="export-option"><strong>导出解读 · Markdown</strong><span>便于阅读和分享的解读与笔记</span></button><button id="exportJson" class="export-option"><strong>导出完整记录 · JSON</strong><span>原文、解读、提问与笔记</span></button><button id="exportPrompt" class="export-option"><strong>导出阅读提示词</strong><span>将原文与阅读指令交给 Codex 解读</span></button><button id="importReportButton" class="export-option"><strong>导入解读 · JSON</strong><span>载入阅读提示词生成的 JSON 解读</span></button></div></dialog>
+  <input id="reportFile" type="file" accept="application/json,.json" hidden>
+  <dialog id="confirmDialog" aria-labelledby="deleteHeading"><div class="dialog-header"><h2 id="deleteHeading">删除这篇论文？</h2></div><p>原文、解读和笔记都会从本机移除。</p><div class="dialog-footer"><button class="secondary-button" data-close="confirmDialog">取消</button><button id="confirmDelete" class="primary-button destructive">删除论文</button></div></dialog>
+  <div id="dropOverlay" class="drop-overlay" popover="manual" role="status" aria-live="polite" aria-atomic="true" hidden><div class="drop-overlay-card"><span class="upload-symbol" aria-hidden="true">↑</span><strong>松开以导入论文</strong><p>PDF、TXT 或 Markdown · 每次一个文件</p></div></div>
+  <div id="toast" class="toast" role="status" aria-atomic="true" hidden></div>
+</body>
+</html>

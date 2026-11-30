@@ -1,0 +1,26 @@
+{
+  "name": "paper-lens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local, evidence-grounded paper reading workspace inspired by the paper-reading skill.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --watch --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:site": "node scripts/build-static.mjs",
+    "preview:site": "node scripts/preview-static.mjs",
+    "test:static": "npm run build:site && playwright test"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.3.289"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.8"
+  }
+}
